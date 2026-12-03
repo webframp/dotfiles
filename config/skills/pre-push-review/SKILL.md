@@ -3,7 +3,8 @@ name: pre-push-review
 description: >
   Local adversarial review loop before pushing. Shows the diff, sends it to a
   subagent reviewer with architecture context, iterates fix/gate/review until
-  PASS, then stops and asks for push confirmation. Triggers on "pre-push
+  PASS, then pushes if the task asked for a push or PR, otherwise asks for
+  push confirmation. Triggers on "pre-push
   review", "review before push", "local review loop", "review my changes",
   "ready to push?", "check before I push".
 ---
@@ -11,7 +12,8 @@ description: >
 # Pre-Push Review Loop
 
 Run a local adversarial review on uncommitted or unpushed changes. Iterate
-until the review passes, then stop and ask the human for push confirmation.
+until the review passes. Then push if the task asked for a push or PR;
+otherwise stop and ask the human for push confirmation.
 
 ## When to Use
 
@@ -271,18 +273,27 @@ Maximum 5 review iterations. If still failing after 5:
 - List remaining findings
 - Ask the human for guidance — do not push in a failing state
 
-## Phase 5: Ask to Push
+## Phase 5: Push
 
-When the review passes:
+When the review passes, show a brief summary of what changed, then:
 
-1. Show a brief summary of what changed
-2. State: "Local adversarial review passed. Ready to push?"
-3. **Wait for explicit human confirmation**
-4. Only push after the human says yes
+- **The task already asks for a push, PR, or ship** (for example "open a PR",
+  "one PR, one feature branch", "push it"): that request is the confirmation.
+  Commit, push, and open the PR without asking again.
+- **The task does not ask for a push** (for example "review my changes",
+  "ready to push?"): state "Local adversarial review passed. Ready to push?"
+  and wait for explicit human confirmation before pushing.
+
+Never end a turn between phases to report progress. Run the loop through to
+the push (or the question) in one pass.
 
 ## Rules
 
-- NEVER push without human confirmation, even on PASS
+- NEVER push when the task did not ask for a push and the human has not
+  confirmed one, even on PASS. An explicit push/PR request in the task counts
+  as confirmation; do not ask for it a second time
+- After fixing findings, re-run the reviewer on the current source before
+  pushing, even if the fix looks trivial
 - NEVER skip Phase 2 (quality gates) — broken code wastes review cycles
 - NEVER send only a diff to the reviewer — the subagent must read the
   full source files. A diff is supplementary context, not the primary input.
