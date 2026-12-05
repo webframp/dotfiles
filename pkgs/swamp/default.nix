@@ -8,16 +8,16 @@
   ...
 }:
 let
-  version = "20261203.161148.0-sha.898709f7";
+  version = "20261205.212411.0-sha.cdf2330b";
 
   sources = {
     x86_64-linux = {
       url = "https://artifacts.swamp-club.com/swamp/${version}/binary/linux/x86_64/swamp-${version}-binary-linux-x86_64.tar.gz";
-      hash = "sha256-TQTQk8EX6aHaMiL8qev3zaVarOL1wkBlqY4D5fZhmSA=";
+      hash = "sha256-3pHMmI3J1Kn26S7lxkd5uGTiA5F/O7lvsDdH6bfB2O8=";
     };
     aarch64-darwin = {
       url = "https://artifacts.swamp-club.com/swamp/${version}/binary/darwin/aarch64/swamp-${version}-binary-darwin-aarch64.tar.gz";
-      hash = "sha256-zm3atoGTNltLAIv1ipp8vU9/wI8vUrVZ3gOpJUJMsx0=";
+      hash = "sha256-CYt9uwJDiejRi4/X/q7pmqKX7x5JPB0LB5Yfetf3YiY=";
     };
   };
 
