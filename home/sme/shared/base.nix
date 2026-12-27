@@ -27,6 +27,7 @@
       herdr
       mail
       pi
+      rex
       tmux
       twitchWatcher
     ]);

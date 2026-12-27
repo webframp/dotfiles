@@ -211,6 +211,25 @@ Update it whenever the bindings in ~herdr.nix~ change.
 Tabs take the name of the command running in their zsh pane, and ~zsh~ at an idle prompt, like tmux ~automatic-rename~ (~webframp.herdr.autoRenameTabs~). A tab you rename with ~prefix T~ keeps its name.
 Closing a worktree workspace leaves the checkout and branch on disk; remove the checkout with "Delete worktree checkout..." in the sidebar or ~herdr worktree remove --workspace ID~. Branches are never deleted.
 
+** Rex
+~modules/home-manager/rex.nix~ links ~~/.config/rex/init.lua~ to ~config/rex/init.lua~ in this working copy, so the file stays writable. Enabled on bluestreak only.
+Edit it in place and apply with ~rex config reload~ or the Reload Config action; no ~make switch~ is needed after the first one.
+
+The prefix is ~C-j~ and every ~C-j~ key is a sequence. ~C-j C-j~ sends a literal ~C-j~ to the program. ~C-j r~ enters a repeat mode for ~C-h~ / ~C-l~ (Rex has no repeat timer); ~enter~ or ~escape~ leaves it.
+Rex's own defaults use ~cmd~ keys: ~cmd+p~ Go to Anything, ~cmd+k~ session picker, ~shift+cmd+p~ command palette, ~shift+cmd+c~ copy mode, ~cmd+1~ to ~cmd+9~ tabs.
+
+*** Migration decisions
+- tmux wins the ~C-j C-h~ / ~C-j C-l~ conflict with herdr.
+- ~cmd+k~ stays the session picker.
+- The zellij config was not migrated.
+- Not migrated, no Rex counterpart: tmux buffers and ~last-window~, herdr popup commands (project launcher, URL opener, worktree agents), herdr agent navigation, ~org-capture~ and the bell jump.
+
+*** Manual settings
+These live in Rex's own preferences, not in ~init.lua~:
+- Settings > Terminal > Typography: Hack Nerd Font Mono, size 18 (matches doom and ghostty).
+- Settings > Developer: Developer Mode on and the New quick switcher experiment on; ~cmd+p~ does nothing without them.
+- Settings > Theme: import the ~swamp-club~ Ghostty theme with the Import button.
+
 ** References
 - https://zero-to-nix.com/
 - https://github.com/Misterio77/nix-starter-configs

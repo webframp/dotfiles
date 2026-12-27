@@ -35,6 +35,7 @@ in {
   # Bluestreak-specific webframp overrides
   webframp.ghostty.enable = true;
   webframp.git.credentialHelper = "!pass-git-helper $@";
+  webframp.rex.enable = true;
   webframp.tmux.enableOrgCapture = true;
 
   webframp.zsh = {

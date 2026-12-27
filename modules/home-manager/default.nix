@@ -13,6 +13,7 @@
   herdr = import ./herdr.nix;
   mail = import ./mail.nix;
   pi = import ./pi.nix;
+  rex = import ./rex.nix;
   tmux = import ./tmux.nix;
   twitchWatcher = import ./twitch-watcher.nix;
   zsh = import ./zsh.nix;
