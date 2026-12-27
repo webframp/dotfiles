@@ -83,7 +83,6 @@ with tflint-plugins;
     nixd
     nix-index
     nodejs_22
-    nox
 
     opencode
     openssl
